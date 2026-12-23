@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Website</title>
+    <title>my site, site</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #f4f4f4;
+            background: rgb(255, 251, 230);
             text-align: center;
             padding: 20px 20px;
         }
@@ -31,12 +31,69 @@
             margin-top: 20px;
             border: 1px solid black;
         }
+
+        .mini-sites {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .mini-site {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #222;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .mini-site:hover {
+            text-decoration: underline;
+        }
+
+        .mini-site::before {
+            content: "";
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 1px solid #222;
+            background-color: #fff;
+            flex-shrink: 0;
+        }
+
+        .stories::before {
+            background-color: #e8d9ff;
+        }
+
+        .photos::before {
+            background-color: #bcfcb9
+        }
+
     </style>
 </head>
 
 <body>
+
     <div id="visitor-counter">
         <span id="online-count">0</span> people online
+    </div>
+
+    <div class="mini-sites">
+
+        <a href="stories/index.html" class="mini-site stories">
+            My Blog
+        </a>
+
+        <a href="photos/index.html" class="mini-site photos">
+            Photo Library
+        </a>
+
+        <a href="about-me/index.html" class="mini-site">
+            About Me
+        </a>
+
     </div>
 
     <script type="module">
@@ -71,5 +128,6 @@
                 }
             });
     </script>
+
 </body>
 </html>
