@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>blog</title>
+    <title>about me</title>
 
     <style>
         body {
@@ -13,7 +13,23 @@
             padding: 20px;
         }
 
+        /* Top navigation */
+
+        .top-navigation {
+            position: relative;
+            max-width: 650px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            border-bottom: 1px solid black;
+            min-height: 42px;
+        }
+
         .back-home {
+            position: absolute;
+            left: 0;
+            bottom: 8px;
             color: #222;
             text-decoration: none;
             font-size: 14px;
@@ -23,18 +39,39 @@
             text-decoration: underline;
         }
 
-        .about-container {
-            max-width: 650px;
-            margin: 35px auto;
+        /* Year tabs */
+
+        .year-tabs {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
         }
 
-        .profile-image {
-            display: block;
-            width: 100%;
-            max-width: 250px;
-            height: auto;
+        .year-tab {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #24292f;
+            background: transparent;
             border: 1px solid black;
-            margin: 0 auto 20px;
+            padding: 9px 20px;
+            cursor: pointer;
+            margin-bottom: -1px;
+        }
+
+        .year-tab:hover {
+            background: #f1ead0;
+        }
+
+        .year-tab.active {
+            border-bottom: 1px solid rgb(255, 251, 230);
+            background: rgb(255, 251, 230);
+        }
+
+        /* Entries */
+
+        .about-container {
+            max-width: 650px;
+            margin: 20px auto 35px;
         }
 
         .entry {
@@ -64,30 +101,36 @@
             margin-bottom: 0;
         }
 
+        .year-content[hidden] {
+            display: none;
+        }
+
         /* Preset colours */
 
-        .blue {
-            background: #cce5ff;
-        }
+        .blue { background: #cce5ff; }
+        .green { background: #bcfcb9; }
+        .purple { background: #e8d9ff; }
+        .red { background: #ffd9d9; }
+        .yellow { background: #fff2b3; }
+        .pink { background: #ffd6e7; }
 
-        .green {
-            background: #bcfcb9;
-        }
+        /* Smaller screens */
 
-        .purple {
-            background: #e8d9ff;
-        }
+        @media (max-width: 480px) {
+            .top-navigation {
+                justify-content: flex-end;
+                min-height: 42px;
+            }
 
-        .red {
-            background: #ffd9d9;
-        }
+            .back-home {
+                font-size: 12px;
+                padding: 7px 8px;
+            }
 
-        .yellow {
-            background: #fff2b3;
-        }
-
-        .pink {
-            background: #ffd6e7;
+            .year-tab {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
         }
 
     </style>
@@ -95,56 +138,111 @@
 
 <body>
 
-    <a href="../index.html" class="back-home">
-        ← Back Home
-    </a>
+    <div class="top-navigation">
 
-    <div class="about-container">
-        <div class="entry">
-            <div class="entry-header purple">
-                12/23/26 - New Beginnings
-            </div>
-            <div class="entry-content">
-                <p>
-                    Made a website today, it was pretty fun!
-                </p>
-            </div>
-        </div>
+        <a href="../index.html" class="back-home">
+            ← Back Home
+        </a>
 
-        <div class="entry">
-            <div class="entry-header green">
-                12/13/26 - Example
-            </div>
-            <div class="entry-content">
-                <p>
-                    I don't even remember what I did this day...
-                </p>
-            </div>
-        </div>
+        <div class="year-tabs">
+            <button class="year-tab active"
+                    onclick="showYear('2026', this)">
+                2026
+            </button>
 
-        <div class="entry">
-            <div class="entry-header blue">
-                11/19/26 - Example
-            </div>
-            <div class="entry-content">
-                <p>
-                    This is just an example, why are you reading this?
-                </p>
-            </div>
-        </div>
-
-        <div class="entry">
-            <div class="entry-header pink">
-                10/31/26 - Example
-            </div>
-            <div class="entry-content">
-                <p>
-                    Today was halloween!
-                </p>
-            </div>
+            <button class="year-tab"
+                    onclick="showYear('2025', this)">
+                2025
+            </button>
         </div>
 
     </div>
+
+    <div class="about-container">
+
+        <!-- 2026 entries -->
+
+        <div class="year-content" id="year-2026">
+
+            <div class="entry">
+                <div class="entry-header purple">
+                    12/23/26 - New Beginnings
+                </div>
+                <div class="entry-content">
+                    <p>Made a website today, it was pretty fun!</p>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header green">
+                    12/13/26 - Example
+                </div>
+                <div class="entry-content">
+                    <p>I don't even remember what I did this day...</p>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header blue">
+                    11/19/26 - Example
+                </div>
+                <div class="entry-content">
+                    <p>This is just an example, why are you reading this?</p>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header pink">
+                    10/31/26 - Example
+                </div>
+                <div class="entry-content">
+                    <p>Today was halloween!</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 2025 entries -->
+
+        <div class="year-content" id="year-2025" hidden>
+
+            <div class="entry">
+                <div class="entry-header yellow">
+                    12/20/25 - Example
+                </div>
+                <div class="entry-content">
+                    <p>A little placeholder entry for 2025.</p>
+                </div>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header red">
+                    08/14/25 - Example
+                </div>
+                <div class="entry-content">
+                    <p>Another memory from this year.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function showYear(year, selectedTab) {
+            document.querySelectorAll('.year-content').forEach(section => {
+                section.hidden = true;
+            });
+
+            document.getElementById('year-' + year).hidden = false;
+
+            document.querySelectorAll('.year-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            selectedTab.classList.add('active');
+        }
+    </script>
 
 </body>
 </html>
