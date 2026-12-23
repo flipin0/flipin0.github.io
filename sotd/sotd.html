@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>song of the day</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: rgb(255, 251, 230);
+            color: #24292f;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* Top navigation */
+
+        .top-navigation {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 40px;
+        }
+
+        .back-home {
+            position: absolute;
+            left: 0;
+            color: #222;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 18px;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        /* Main container */
+
+        .main-container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Intro */
+
+        .intro {
+            border: 1px solid black;
+            margin-bottom: 20px;
+        }
+
+        .intro-header {
+            background: #e8d9ff;
+            border-bottom: 1px solid black;
+            padding: 10px 14px;
+            font-size: 15px;
+        }
+
+        .intro-content {
+            padding: 12px 14px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Search and controls */
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .search {
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            background: transparent;
+            border: 1px solid black;
+            color: #24292f;
+        }
+
+        .refresh-button {
+            padding: 10px 14px;
+            background: transparent;
+            border: 1px solid black;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            color: #24292f;
+        }
+
+        .refresh-button:hover {
+            background: #f1ead0;
+        }
+
+        /* Collection information */
+
+        .collection-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        /* Song entries */
+
+        .song-entry {
+            border: 1px solid black;
+            margin-bottom: 14px;
+        }
+
+        .song-header {
+            padding: 10px 14px;
+            border-bottom: 1px solid black;
+            font-size: 15px;
+            font-weight: normal;
+        }
+
+        .song-content {
+            padding: 12px 14px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .song-content p {
+            margin: 0;
+        }
+
+        .song-title {
+            font-size: 16px;
+            font-weight: normal;
+            margin-bottom: 4px !important;
+        }
+
+        .song-artist {
+            margin-bottom: 8px !important;
+        }
+
+        .song-details {
+            color: #666;
+            font-size: 12px;
+        }
+
+        /* Colours */
+
+        .blue {
+            background: #cce5ff;
+        }
+
+        .green {
+            background: #bcfcb9;
+        }
+
+        .purple {
+            background: #e8d9ff;
+        }
+
+        .red {
+            background: #ffd9d9;
+        }
+
+        .yellow {
+            background: #fff2b3;
+        }
+
+        .pink {
+            background: #ffd6e7;
+        }
+
+        /* Messages */
+
+        .message {
+            border: 1px solid black;
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            margin: 30px 0 10px;
+        }
+
+        @media (max-width: 480px) {
+            .top-navigation {
+                justify-content: flex-end;
+            }
+
+            .page-title {
+                font-size: 16px;
+            }
+
+            .back-home {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <div class="top-navigation">
+
+        <a href="../index.html" class="back-home">
+            ← Back Home
+        </a>
+
+        <h1 class="page-title">song of the day</h1>
+
+    </div>
+
+    <main class="main-container">
+
+        <!-- Introduction -->
+
+        <div class="intro">
+            <div class="intro-header">
+                My Song of the Day Collection
+            </div>
+
+            <div class="intro-content">
+                A collection of songs I've chosen as my Song of the Day.
+                Browse through them, search for favourites, or discover
+                something you might have missed.
+            </div>
+        </div>
+
+        <!-- Search -->
+
+        <div class="controls">
+
+            <input
+                type="text"
+                class="search"
+                id="search"
+                placeholder="Search songs, artists, albums..."
+                autocomplete="off"
+            >
+
+            <button class="refresh-button" onclick="loadSongs()">
+                ↻ Refresh
+            </button>
+
+        </div>
+
+        <!-- Collection count -->
+
+        <div class="collection-info">
+            <span id="song-count">Loading songs...</span>
+            <span id="last-updated"></span>
+        </div>
+
+        <!-- Song list -->
+
+        <div id="song-list">
+
+            <div class="message">
+                Loading your songs...
+            </div>
+
+        </div>
+
+        <div class="footer">
+            made with music :)
+        </div>
+
+    </main>
+
+    <script>
+
+        const FILE_PATH = "./SOTD.txt";
+
+        const colours = [
+            "purple",
+            "green",
+            "blue",
+            "pink",
+            "yellow",
+            "red"
+        ];
+
+        let songs = [];
+
+        // Load the text file
+
+        async function loadSongs() {
+
+            const list = document.getElementById("song-list");
+            const count = document.getElementById("song-count");
+            const updated = document.getElementById("last-updated");
+
+            list.innerHTML = `
+                <div class="message">Loading your songs...</div>
+            `;
+
+            try {
+
+                const response = await fetch(
+                    FILE_PATH + "?v=" + Date.now(),
+                    { cache: "no-store" }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not find SOTD.txt");
+                }
+
+                const text = await response.text();
+
+                songs = parseSongs(text);
+
+                count.textContent = songs.length + " songs";
+
+                updated.textContent = "Updated just now";
+
+                displaySongs(songs);
+
+            } catch (error) {
+
+                console.error(error);
+
+                count.textContent = "Unable to load songs";
+
+                list.innerHTML = `
+                    <div class="message">
+                        Couldn't load SOTD.txt.
+
+                        <br><br>
+
+                        Make sure SOTD.txt is uploaded into the
+                        same folder as index.html on GitHub.
+                    </div>
+                `;
+
+            }
+
+        }
+
+        // Convert tab-separated text into song objects
+
+        function parseSongs(text) {
+
+            const lines = text
+                .replace(/^\uFEFF/, "")
+                .split(/\r?\n/)
+                .filter(line => line.trim() !== "");
+
+            if (lines.length < 2) {
+                return [];
+            }
+
+            const headers = lines[0].split("\t").map(header =>
+                header.trim().toLowerCase()
+            );
+
+            const getColumn = name => headers.indexOf(name.toLowerCase());
+
+            const titleIndex = getColumn("Name");
+            const artistIndex = getColumn("Artist");
+            const albumIndex = getColumn("Album");
+            const genreIndex = getColumn("Genre");
+            const yearIndex = getColumn("Year");
+
+            function getValue(columns, index) {
+                if (index === -1) return "";
+                return (columns[index] || "").trim();
+            }
+
+            return lines.slice(1).map(line => {
+
+                const columns = line.split("\t");
+
+                return {
+                    title: getValue(columns, titleIndex),
+                    artist: getValue(columns, artistIndex),
+                    album: getValue(columns, albumIndex)
+                        .replace(/^"|"$/g, ""),
+                    genre: getValue(columns, genreIndex),
+                    year: getValue(columns, yearIndex)
+                };
+
+            }).filter(song => song.title || song.artist);
+
+        }
+
+        // Display songs
+
+        function displaySongs(songArray) {
+
+            const list = document.getElementById("song-list");
+            const count = document.getElementById("song-count");
+
+            count.textContent =
+                songArray.length + (songArray.length === 1 ? " song" : " songs");
+
+            if (songArray.length === 0) {
+
+                list.innerHTML = `
+                    <div class="message">
+                        No songs found.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            list.innerHTML = "";
+
+            songArray.forEach((song) => {
+
+                const entry = document.createElement("div");
+                entry.className = "song-entry";
+
+                const header = document.createElement("div");
+                header.className =
+                    "song-header " + colours[songs.indexOf(song) % colours.length];
+
+                header.textContent = "Song of the Day";
+
+                const content = document.createElement("div");
+                content.className = "song-content";
+
+                const title = document.createElement("p");
+                title.className = "song-title";
+                title.textContent = song.title || "Unknown title";
+
+                const artist = document.createElement("p");
+                artist.className = "song-artist";
+                artist.textContent = song.artist || "Unknown artist";
+
+                const details = document.createElement("p");
+                details.className = "song-details";
+
+                const detailParts = [];
+
+                if (song.album) detailParts.push(song.album);
+                if (song.year) detailParts.push(song.year);
+                if (song.genre) detailParts.push(song.genre);
+
+                details.textContent = detailParts.join(" · ");
+
+                content.appendChild(title);
+                content.appendChild(artist);
+
+                if (detailParts.length > 0) {
+                    content.appendChild(details);
+                }
+
+                entry.appendChild(header);
+                entry.appendChild(content);
+
+                list.appendChild(entry);
+
+            });
+
+        }
+
+        // Search songs
+
+        document.getElementById("search").addEventListener("input", function() {
+
+            const query = this.value.toLowerCase().trim();
+
+            const filteredSongs = songs.filter(song => {
+
+                return [
+                    song.title,
+                    song.artist,
+                    song.album,
+                    song.genre,
+                    song.year
+                ].join(" ").toLowerCase().includes(query);
+
+            });
+
+            displaySongs(filteredSongs);
+
+        });
+
+        // Load on page opening
+
+        loadSongs();
+
+    </script>
+
+</body>
+</html>
